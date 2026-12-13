@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="HINDX PLAY - ألعاب وتحديات ترفيهية بنقاط افتراضية">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>HINDX PLAY</title>
+<style>
+:root{--gold:#f5c542;--gold2:#a87512;--bg:#080808;--panel:#171717;--muted:#b9b9b9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#3b2606 0,#080808 42%);color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{padding:20px 16px 16px;border-bottom:1px solid #76520e;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:900;font-size:clamp(25px,6vw,38px);letter-spacing:1px;color:var(--gold);text-shadow:0 2px 14px #9a6500}
+.logo small{display:block;font-size:10px;letter-spacing:3px;color:#ddd;text-align:center}
+.points{border:1px solid var(--gold2);border-radius:14px;padding:9px 12px;background:#15110a;color:var(--gold);font-weight:bold;white-space:nowrap}
+main{max-width:900px;margin:auto;padding:16px}.hero{border:1px solid var(--gold2);border-radius:18px;padding:24px 18px;background:linear-gradient(120deg,#111 10%,#302006 55%,#090909);text-align:center;box-shadow:0 8px 30px #000}
+.hero h1{font-size:clamp(25px,6vw,40px);margin:0 0 8px;color:var(--gold)}.hero p{color:#eee;margin:8px 0 18px}.pill{display:inline-block;border-radius:30px;padding:10px 20px;background:var(--gold);color:#171000;font-weight:bold}
+.section-title{color:var(--gold);margin:24px 2px 12px;font-size:19px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:linear-gradient(145deg,#1b1b1b,#0c0c0c);border:1px solid #6f5016;border-radius:15px;padding:17px 12px;min-height:110px;text-align:center;cursor:pointer;color:white}
+.emoji{font-size:30px;display:block;margin-bottom:8px}.tile strong{display:block;color:#f5d77b}.tile span:last-child{font-size:12px;color:var(--muted)}
+.panel{display:none;background:var(--panel);border:1px solid #6f5016;border-radius:16px;padding:18px;margin-top:16px}.panel.active{display:block}.muted{color:var(--muted);font-size:13px;line-height:1.7}
+button{border:0;border-radius:12px;padding:12px 16px;background:var(--gold);color:#171000;font-weight:bold;font-size:15px;cursor:pointer;margin:6px 4px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.answers button{margin:0}
+nav{position:sticky;bottom:0;background:#090909ed;border-top:1px solid #6f5016;display:flex;justify-content:space-around;padding:10px 3px;backdrop-filter:blur(10px)}
+nav button{background:transparent;color:#eee;padding:8px 5px;font-size:12px;margin:0}nav button.active{color:var(--gold)}
+footer{text-align:center;color:#888;font-size:11px;padding:18px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:34px}}
+</style>
+</head>
+<body>
+<header><div class="logo">👑 HINDX PLAY<small>INDIAN STYLE • PLAY FOR FUN</small></div><div class="points">⭐ نقاطك: <b id="points">0</b></div></header>
+<main>
+<section class="hero"><h1>أهلاً بيك في HINDX PLAY</h1><p>ألعاب خفيفة وتحديات ممتعة — اجمع نقاطاً افتراضية واستمتع.</p><span class="pill">العب للتسلية فقط</span></section>
+<h2 class="section-title">اختار نشاطك</h2>
+<div class="grid">
+<div class="tile" onclick="showPanel('quiz')"><span class="emoji">⚽</span><strong>تحدي المعلومات الرياضية</strong><span>جاوب صح واجمع نقاط</span></div>
+<div class="tile" onclick="showPanel('memory')"><span class="emoji">🧠</span><strong>اختبار الذاكرة</strong><span>اختبر تركيزك</span></div>
+<div class="tile" onclick="showPanel('scores')"><span class="emoji">🏏</span><strong>نتائج رياضية تجريبية</strong><span>بيانات خيالية للتجربة</span></div>
+<div class="tile" onclick="showPanel('profile')"><span class="emoji">👑</span><strong>حسابي</strong><span>مستواك ونقاطك</span></div>
+</div>
+<section id="quiz" class="panel"><h3 style="color:var(--gold)">⚽ تحدي المعلومات</h3><p id="question">كم لاعباً يبدأ به فريق كرة القدم داخل الملعب؟</p><div class="answers"><button onclick="answer(false)">9 لاعبين</button><button onclick="answer(true)">11 لاعباً</button><button onclick="answer(false)">12 لاعباً</button><button onclick="answer(false)">10 لاعبين</button></div><p id="feedback" class="muted">كل إجابة صحيحة تمنحك 10 نقاط افتراضية.</p></section>
+<section id="memory" class="panel"><h3 style="color:var(--gold)">🧠 اختبار الذاكرة</h3><p>احفظ الرموز دي، وبعدها حاول تفتكرها:</p><h2 id="symbols" style="text-align:center;letter-spacing:8px;color:var(--gold)">👑 ⭐ 🏏</h2><button onclick="hideSymbols()">ابدأ الاختبار</button><p id="memoryResult" class="muted"></p></section>
+<section id="scores" class="panel"><h3 style="color:var(--gold)">🏏 نتائج تجريبية</h3><p>الهند • 2 - 1 • البرازيل</p><p>النمور • 3 - 2 • الصقور</p><p class="muted">هذه نتائج خيالية للعرض فقط وليست بيانات مباريات حقيقية.</p></section>
+<section id="profile" class="panel"><h3 style="color:var(--gold)">👑 حسابي</h3><p>مجموع نقاطك الافتراضية: <b id="profilePoints">0</b></p><p class="muted">النقاط للترفيه داخل النموذج فقط، وليس لها قيمة مالية ولا يمكن إيداعها أو سحبها.</p></section>
+</main>
+<nav><button class="active" onclick="navHome(this)">⌂ الرئيسية</button><button onclick="showPanel('quiz',this)">⚽ التحديات</button><button onclick="showPanel('scores',this)">🏆 النتائج</button><button onclick="showPanel('profile',this)">👤 حسابي</button></nav>
+<footer>HINDX PLAY © نموذج ترفيهي — لا توجد مراهنات أو أموال حقيقية.</footer>
+<script>
+let points=Number(localStorage.getItem('hindxPoints')||0);
+function updatePoints(){document.getElementById('points').textContent=points;document.getElementById('profilePoints').textContent=points;localStorage.setItem('hindxPoints',String(points))}
+function showPanel(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}}
+function navHome(btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function answer(ok){let f=document.getElementById('feedback');if(ok){points+=10;updatePoints();f.textContent='إجابة صحيحة! أضفنا 10 نقاط افتراضية. 🎉'}else{f.textContent='مش دي الإجابة. حاول تاني!'};document.querySelectorAll('#quiz .answers button').forEach(b=>b.disabled=true)}
+function hideSymbols(){document.getElementById('symbols').textContent='؟  ؟  ؟';document.getElementById('memoryResult').textContent='الرموز كانت: 👑 ⭐ 🏏'}
+updatePoints();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
